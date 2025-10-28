@@ -1,0 +1,49 @@
+<!DOCTYPE HTML>
+<html lang="es">
+<head>  
+<meta charset="UTF-8">
+<title>Registro de Notas</title>
+</head>
+<body>
+<h2>Registro de Notas del Estudiante</h2>
+<label>Nombre del Estudiante</label> 
+<input type="text" id="nombre"><br><br>
+<label>Matematicas :</label> 
+<input type="number" id="matematicas" step="0.1"><br>
+<label>Lenguaje :</label> 
+<input type="number" id="lenguaje" step="0.1"><br>
+<label>Ciencias :</label> 
+<input type="number" id="ciencias" step="0.1"><br>
+<label>Historia :</label> 
+<input type="number" id="historia" step="0.1"><br>
+<label>Inglés :</label> 
+<input type="number" id="inglés" step="0.1"><br>
+<button onclick="guardarJSON()">Guardar en JSON</button>
+<script>
+ async function guardarJSON() {
+const datos= {
+ "Nombre": document.getElementById("nombre").value,
+ "Matematicas" :
+parseFloat(document.getElementById("Matematicas").value),
+"Lenguaje": parseFloat(document.getElementById("Lenguaje").value),
+"Ciencias": parseFloat(document.getElementById("Ciencias").value),
+"Historia": parseFloat(document.getElementById("Historia").value),
+"Ingles": parseFloat(document.getElementById("Ingles").value)
+ };
+const JSONData= JSON.stringify(datos, null, 2);
+try { 
+const handle = await Window.showSaveFilePicker({
+suggestdName:"notas.json",
+types:[{ description: "JSON", accept:{"application/json":[".json"] }}]
+});
+ const Writable= await handle.createWritable();
+await writable.write(JSONData)
+ await writable.close();
+alert("Archivo notas.json guardadado correctamente");
+} catch (error) {
+alert("No se pudo guardar el archivo");
+}
+}
+</script> 
+</body> 
+</html> 
